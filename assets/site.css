@@ -33,6 +33,9 @@
   --rost: #C43A12;
   --rost-ink: #B23510;
   --eye: #F3F2EE;
+  /* the quiet register, for everything about loss */
+  --stone: #D9DEDC;
+  --still: #3A4449;
 
   --f-display: "Unbounded", "Golos Text", system-ui, sans-serif;
   --f-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -170,6 +173,12 @@ a:hover {
   text-decoration-thickness: .42em;
   text-underline-offset: -.16em;
   text-decoration-skip-ink: none;
+}
+
+.nav a.nav-quiet:hover, .nav a.nav-quiet[aria-current="page"] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
 }
 
 .langs { gap: .25rem .8rem; font-size: .875rem; letter-spacing: .03em; }
@@ -365,6 +374,46 @@ a:hover {
   from { opacity: 0; transform: scale(1.25); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* ---------------------------------------------------------------- the quiet register
+   Loss work never shares the playful look: no display face, no spray colours, no motion. */
+.quiet, .p-doula { --f-display: var(--f-body); }
+
+.quiet {
+  background: var(--stone);
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+.quiet-in { display: grid; gap: 2.25rem; align-items: center; }
+.quiet h2 {
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+}
+.quiet-text p {
+  max-width: 31em;
+  margin-top: 1.1rem;
+  font-size: clamp(1.08rem, 1.7vw, 1.25rem);
+  line-height: 1.55;
+}
+.quiet-more { font-weight: 500; }
+.quiet-photo { max-width: 16rem; }
+.quiet-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+@media (min-width: 768px) {
+  .quiet-in { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 6vw, 7rem); }
+  .quiet-photo { order: -1; max-width: 22rem; }
+}
+
+.quiet a, .p-doula a { color: var(--ink); text-decoration-color: rgba(42, 36, 33, .45); }
+.quiet a:hover, .p-doula a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
+.quiet ::selection, .p-doula ::selection { background: var(--stone); }
+.quiet :focus-visible, .p-doula :focus-visible { outline-color: var(--still); }
 
 /* ---------------------------------------------------------------- sections */
 .sec-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
@@ -714,6 +763,48 @@ a:hover {
 .d-facts dt { font-weight: 600; }
 
 .d-cta-end { margin-top: 2.5rem; }
+
+/* the loss doula page speaks quietly: one face, one dark ink, thin lines */
+.p-doula h1, .p-doula h2, .p-doula h3 { font-weight: 400; letter-spacing: -.01em; line-height: 1.14; }
+.p-doula .brand { letter-spacing: 0; }
+.p-doula .langs span[aria-current] {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
+}
+.p-doula .d-hero h1 { font-size: clamp(2.2rem, 8vw, 4.2rem); }
+.p-doula .btn { background: var(--still); color: var(--paper); border-radius: .4rem; font-weight: 500; text-decoration: none; }
+.p-doula .btn:hover { background: var(--ink); color: var(--paper); }
+.p-doula .d-with dt { font-weight: 500; letter-spacing: 0; }
+.p-doula .d-steps li {
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-content: start;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.p-doula .d-steps li::before {
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  color: var(--ink-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.p-doula .d-steps span { padding-top: 0; }
+.p-doula .foot { border-top: 1px solid var(--line); }
+
+@media (min-width: 1024px) {
+  .p-doula .d-hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
+  .p-doula .d-steps li { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 899.98px) {
+  .js .p-doula .nav-toggle { border-width: 1.5px; border-radius: .45rem; }
+  .js .p-doula .nav-toggle[aria-expanded="true"] { background: var(--stone); }
+  .js .p-doula .nav { border-bottom-width: 1px; }
+}
 
 /* ---------------------------------------------------------------- timeline page */
 .cv { padding-block: 1rem clamp(4rem, 8vw, 7rem); }
